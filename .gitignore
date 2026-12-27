@@ -1,0 +1,49 @@
+# 开发机与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+*.log
+.idea/
+.vs/
+.vscode/
+
+# 本地凭据与环境
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.p12
+*.pfx
+*.pem
+
+# 依赖、构建产物和测试缓存
+node_modules/
+.pnpm-store/
+.cache/
+.vite/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+__pycache__/
+.venv/
+
+# 本机参考材料、原著底本、模型权重及未筛选的生成结果
+/.local/
+/ComfyUI-aki/
+/ComfyUI/
+/local-references/
+/generation-cache/
+*我在无限游戏里封神*.txt
+*.safetensors
+*.ckpt
+*.gguf
+*.pth
+*.pt
+*.onnx
+*.bin.index.json
