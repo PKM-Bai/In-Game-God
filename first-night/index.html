@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061219">
+  <title>塞壬小镇 · 第一夜　门外没有脚步声</title>
+  <link rel="preload" href="art/hotel.webp" as="image">
+  <link rel="stylesheet" href="night.css">
+  <script defer src="story.js"></script>
+  <script defer src="night.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
+ <defs>
+  <symbol id="eye" viewBox="0 0 32 32">
+    <path d="M1 16q15-19 30 0Q16 35 1 16Z"/><circle cx="16" cy="16" r="6"/>
+    <path d="m16 11 1 4 3 1-3 1-1 4-1-4-3-1 3-1z" fill="currentColor"/>
+  </symbol>
+  <symbol id="book" viewBox="0 0 32 32"><path d="M3 6q7-2 13 2 6-4 13-2v20q-7-2-13 2-6-4-13-2ZM16 8v20M24 5v11l-2-2-2 2V6"/></symbol>
+  <symbol id="sound" viewBox="0 0 32 32"><path d="M3 12h5l7-6v20l-7-6H3ZM20 11q5 5 0 10M24 7q9 9 0 18"/></symbol>
+  <symbol id="silent" viewBox="0 0 32 32"><path d="M3 12h5l7-6v20l-7-6H3ZM21 12l8 8m0-8-8 8"/></symbol>
+  <symbol id="menu" viewBox="0 0 32 32"><path d="M3 8h26M3 16h26M3 24h26"/></symbol>
+  <symbol id="expand" viewBox="0 0 32 32"><path d="M5 13V5h8m6 0h8v8m0 6v8h-8m-6 0H5v-8"/></symbol>
+  <symbol id="close" viewBox="0 0 32 32"><path d="m6 6 20 20M6 26 26 6"/></symbol>
+  <symbol id="settings" viewBox="0 0 32 32"><circle cx="16" cy="16" r="5"/><path d="M13 5l.8-3h4.4l.8 3 3 1.3 2.7-1.6 3 3-1.6 2.7 1.2 3 3 .9v4.1l-3 .9-1.2 3 1.6 2.6-3 3-2.7-1.6-3 1.2-.8 3h-4.4l-.8-3-3-1.2-2.7 1.6-3-3 1.6-2.6-1.2-3-3-.9v-4.1l3-.9 1.2-3-1.6-2.7 3-3L10 6Z"/></symbol>
+  <symbol id="help" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M11 12a5 5 0 1 1 7 4.6q-2 .8-2 3m0 4v.3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 32 32"><path d="M3 16h26m-9-8q2 5 9 8-7 3-9 8M5 16l3-3m-3 3 3 3"/></symbol>
+  <symbol id="moon" viewBox="0 0 32 32"><path d="M18 3A13 13 0 1 0 29 19 11 11 0 0 1 18 3Z"/><path d="m23 5 1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="coin" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="17.5"/><path d="M24 1v10M24 37v10M1 24h6m34 0h6"/>
+    <use href="#eye" x="9" y="9" width="30" height="30"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0Q17.5 14 29 16 17.5 18 16 32 14.5 18 3 16 14.5 14 16 0Z"/></symbol>
+  <symbol id="crest" viewBox="0 0 240 74">
+    <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <g id="wing"><path d="M5 42h64c20 0 30-15 45-24M41 47h28q13 0 24-6M18 37h28C66 37 72 24 85 24c11 0 8 11 2 9q-3-1-2-4M56 37c24-8 18-24 38-22M64 39c12-2 28-1 40-24M74 52q14 0 26-7"/>
+      <path d="m31 42 4-2 4 2-4 2Zm22-5 7-3M99 36q0-19 21-28M110 24l-4-13m-2 14L90 7m8 20-5-5m-12 14-8 2M89 52l-10 7 17-7m1-4-5 9 10-7m-2-9 20 16"/>
+      <path fill="currentColor" d="m4 39 7 3-7 3-3-3zm106 12 3 6-5-2zM93 8l-3-4-2 2Z"/></g>
+      <use href="#wing" transform="translate(240 0) scale(-1 1)"/>
+      <circle cx="120" cy="35" r="19"/><circle cx="120" cy="35" r="23" stroke-dasharray="1 4.2"/>
+      <use href="#eye" x="102" y="17" width="36" height="36"/><path d="M120 0v20m0 29v21m0-14 4 6-4 10-4-10z"/>
+    </g>
+  </symbol>
+ </defs>
+</svg>
+<main id="game" aria-label="塞壬小镇">
+  <div id="world"><div id="view">
+    <div id="still"></div><div id="light"></div><canvas id="rain" aria-hidden="true"></canvas>
+    <div id="props"></div><div id="lens"></div>
+  </div></div>
+  <div class="shade"></div>
+  <div id="map"><div id="targets"></div></div>
+  <header><div id="place"></div><nav id="tools" aria-label="常用操作"></nav></header>
+  <div id="feature"></div>
+  <section id="front" aria-label="标题"></section>
+  <section id="script" aria-live="polite"></section>
+  <div id="toast" role="status"></div>
+  <dialog id="panel" aria-labelledby="panelName"></dialog>
+  <noscript>请用启用 JavaScript 的浏览器打开《塞壬小镇》。</noscript>
+</main>
+</body>
+</html>
